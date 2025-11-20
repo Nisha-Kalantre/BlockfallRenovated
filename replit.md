@@ -13,6 +13,8 @@ An enhanced HTML5 Canvas falling-blocks shooter game with a start screen, lives 
   - Added numbered blocks requiring multiple bullet hits (1-5 hits)
   - Created falling power-up system with three types
   - Removed keyboard cheat code in favor of collectible power-ups
+  - Updated color scheme from blue to neutral grays and blacks
+  - Increased player speed from 6 to 9 for smoother movement
 
 ## Features
 

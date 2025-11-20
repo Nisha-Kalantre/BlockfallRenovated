@@ -17,20 +17,20 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #16213e 100%);
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1f1f1f 100%);
             overflow: hidden;
         }
 
         #gameContainer {
             position: relative;
-            box-shadow: 0 0 40px rgba(0, 150, 255, 0.3);
+            box-shadow: 0 0 40px rgba(100, 100, 100, 0.3);
             border-radius: 10px;
             overflow: hidden;
         }
 
         #gameCanvas {
             display: block;
-            background: linear-gradient(180deg, #0f0f23 0%, #1a1a3e 100%);
+            background: linear-gradient(180deg, #1a1a1a 0%, #2a2a2a 100%);
         }
 
         #ui {
@@ -54,7 +54,7 @@
         #score, #level, #lives {
             font-size: 24px;
             font-weight: bold;
-            text-shadow: 0 0 10px rgba(0, 200, 255, 0.8), 0 2px 4px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 0 10px rgba(200, 200, 200, 0.8), 0 2px 4px rgba(0, 0, 0, 0.8);
             margin-bottom: 8px;
         }
 
@@ -73,19 +73,19 @@
             text-align: center;
             color: white;
             display: none;
-            box-shadow: 0 0 40px rgba(0, 150, 255, 0.5);
-            border: 2px solid rgba(0, 150, 255, 0.3);
+            box-shadow: 0 0 40px rgba(150, 150, 150, 0.5);
+            border: 2px solid rgba(150, 150, 150, 0.3);
             z-index: 20;
         }
 
         #startScreen h1, #gameOver h1 {
             font-size: 48px;
             margin-bottom: 20px;
-            background: linear-gradient(135deg, #00c8ff, #0096ff);
+            background: linear-gradient(135deg, #e0e0e0, #a0a0a0);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            text-shadow: 0 0 20px rgba(0, 150, 255, 0.8);
+            text-shadow: 0 0 20px rgba(200, 200, 200, 0.8);
         }
 
         #gameOver h1 {
@@ -104,7 +104,7 @@
         }
 
         .btn {
-            background: linear-gradient(135deg, #00c8ff, #0096ff);
+            background: linear-gradient(135deg, #888888, #666666);
             color: white;
             border: none;
             padding: 15px 40px;
@@ -113,14 +113,14 @@
             border-radius: 10px;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(0, 150, 255, 0.4);
+            box-shadow: 0 4px 15px rgba(100, 100, 100, 0.4);
             pointer-events: auto;
         }
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 150, 255, 0.6);
-            background: linear-gradient(135deg, #00dcff, #00aaff);
+            box-shadow: 0 6px 20px rgba(150, 150, 150, 0.6);
+            background: linear-gradient(135deg, #999999, #777777);
         }
 
         .btn:active {
@@ -199,7 +199,7 @@
             y: canvas.height - 60,
             width: 40,
             height: 25,
-            speed: 6,
+            speed: 9,
             fireRate: 10,
             fireCounter: 0,
             shooting: false,
@@ -418,7 +418,7 @@
                 // Draw trail
                 this.trail.forEach((t, i) => {
                     const opacity = t.life / 10;
-                    ctx.fillStyle = `rgba(0, 200, 255, ${opacity * 0.6})`;
+                    ctx.fillStyle = `rgba(220, 220, 220, ${opacity * 0.6})`;
                     ctx.beginPath();
                     ctx.arc(t.x, t.y, this.radius * opacity, 0, Math.PI * 2);
                     ctx.fill();
@@ -426,9 +426,9 @@
 
                 // Draw bullet with glow
                 ctx.save();
-                ctx.shadowColor = '#00c8ff';
+                ctx.shadowColor = '#dddddd';
                 ctx.shadowBlur = 15;
-                ctx.fillStyle = '#00ffff';
+                ctx.fillStyle = '#eeeeee';
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
                 ctx.fill();
@@ -490,7 +490,7 @@
 
             if (slowBlocksActive) {
                 const pulseIntensity = Math.sin(Date.now() * 0.015) * 0.3 + 0.7;
-                ctx.shadowColor = '#4444ff';
+                ctx.shadowColor = '#888888';
                 ctx.shadowBlur = 25 * pulseIntensity;
             }
 
@@ -503,9 +503,9 @@
                 player.y + player.height / 2, 
                 player.width + 20
             );
-            gradient.addColorStop(0, 'rgba(0, 150, 255, 0.4)');
-            gradient.addColorStop(0.5, 'rgba(0, 150, 255, 0.2)');
-            gradient.addColorStop(1, 'rgba(0, 150, 255, 0)');
+            gradient.addColorStop(0, 'rgba(200, 200, 200, 0.4)');
+            gradient.addColorStop(0.5, 'rgba(180, 180, 180, 0.2)');
+            gradient.addColorStop(1, 'rgba(160, 160, 160, 0)');
             ctx.fillStyle = gradient;
             ctx.fillRect(
                 player.x - 15, 
@@ -515,9 +515,9 @@
             );
 
             // Main player rectangle with glow
-            ctx.shadowColor = '#0096ff';
+            ctx.shadowColor = '#aaaaaa';
             ctx.shadowBlur = 20 + player.glowIntensity;
-            ctx.fillStyle = '#00aaff';
+            ctx.fillStyle = '#cccccc';
             ctx.fillRect(player.x, player.y, player.width, player.height);
 
             // Inner highlight
@@ -641,7 +641,7 @@
             if (!gameState.running) return;
 
             // Clear canvas
-            ctx.fillStyle = '#0f0f23';
+            ctx.fillStyle = '#1a1a1a';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             // Draw stars
@@ -855,7 +855,7 @@
         
         // Animate background on start screen
         function animateStartScreen() {
-            ctx.fillStyle = '#0f0f23';
+            ctx.fillStyle = '#1a1a1a';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             updateStars();
             drawStars();
